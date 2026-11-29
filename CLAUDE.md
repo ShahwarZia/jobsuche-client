@@ -7,7 +7,7 @@ Bundesagentur für Arbeit Jobsuche API.
 - Install: `uv sync`
 - Lint: `uv run ruff check`
 - Format: `uv run ruff format`
-- Type check: `uv run mypy src`
+- Type check: `uv run mypy src tests`
 - Tests: `uv run pytest`
 
 ## Workflow rules
