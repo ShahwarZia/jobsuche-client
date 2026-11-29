@@ -1,7 +1,6 @@
 import copy
-import json
+from collections.abc import Callable
 from datetime import date, datetime
-from pathlib import Path
 from typing import Any
 
 import pytest
@@ -27,21 +26,9 @@ def test_empty_search_has_no_jobs() -> None:
     assert result.jobs == []
 
 
-FIXTURES = Path(__file__).parent / "fixtures"
-
-
-# Any: fixture files are raw, untyped JSON from the API; their shape is what
-# the models under test validate, so no static type can describe it upfront.
-def load_fixture(name: str) -> dict[str, Any]:
-    """Load a JSON fixture file as a dict."""
-    with (FIXTURES / name).open(encoding="utf-8") as f:
-        data: dict[str, Any] = json.load(f)
-    return data
-
-
-# Any: see load_fixture.
+# Any: raw, untyped fixture JSON (see load_fixture in conftest.py).
 @pytest.fixture
-def search_raw() -> dict[str, Any]:
+def search_raw(load_fixture: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
     return load_fixture("search_v6_arbeit.json")
 
 
@@ -59,7 +46,7 @@ def job_raw(search_raw: dict[str, Any]) -> dict[str, Any]:
 
 # Any: see load_fixture.
 @pytest.fixture
-def details_raw() -> dict[str, Any]:
+def details_raw(load_fixture: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
     return load_fixture("details_v4.json")
 
 
@@ -130,7 +117,7 @@ def test_alias_path_dates(job_raw: dict[str, Any], search_result: SearchResult) 
 # 4. Empty search fixture
 
 
-def test_empty_search_fixture() -> None:
+def test_empty_search_fixture(load_fixture: Callable[[str], dict[str, Any]]) -> None:
     raw = load_fixture("search_empty.json")
     assert "ergebnisliste" not in raw
 
