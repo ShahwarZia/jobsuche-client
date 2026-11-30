@@ -1,5 +1,6 @@
 """Async client for the Bundesagentur für Arbeit Jobsuche API."""
 
+import base64
 from types import TracebackType
 from typing import Self
 
@@ -10,6 +11,7 @@ from jobsuche_client.models import JobDetails, SearchResult
 BASE_URL = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service"
 API_KEY = "jobboerse-jobsuche"
 SEARCH_PATH = "/pc/v6/jobs"
+DETAILS_PATH = "/pc/v4/jobdetails/{encoded}"
 MAX_PAGE_SIZE = 500
 
 
@@ -89,8 +91,16 @@ class JobsucheClient:
         return SearchResult.model_validate(response.json())
 
     async def details(self, reference_number: str) -> JobDetails:
-        """Fetch job details. Not implemented yet."""
-        raise NotImplementedError("details() is not implemented yet")
+        """Fetch one job via ``GET /pc/v4/jobdetails/{base64(refnr)}``."""
+        if not reference_number.strip():
+            raise ValueError("reference_number must not be empty")
+        # Reference numbers contain only digits, "-" and capital letters. For these,
+        # standard Base64 never produces "/" or "+", only "=" padding, which the BA
+        # accepts (verified 27 Nov 2026).
+        encoded = base64.b64encode(reference_number.encode("utf-8")).decode("ascii")
+        response = await self._http.get(DETAILS_PATH.format(encoded=encoded))
+        _raise_for_status(response)
+        return JobDetails.model_validate(response.json())
 
 
 def _raise_for_status(response: httpx.Response) -> None:
