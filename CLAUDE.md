@@ -9,6 +9,7 @@ Bundesagentur für Arbeit Jobsuche API.
 - Format: `uv run ruff format`
 - Type check: `uv run mypy src tests`
 - Tests: `uv run pytest`
+- Coverage: `uv run pytest --cov=jobsuche_client --cov-branch --cov-report=term-missing`
 
 ## Workflow rules
 - Propose a plan before editing files. Wait for my approval.
@@ -16,6 +17,8 @@ Bundesagentur für Arbeit Jobsuche API.
 - Do not commit or push. I do that.
 - Do not add dependencies without asking.
 - Type hints on every function (mypy strict). No `Any` without a comment explaining why.
+- Edit files with the edit tool, never with shell scripts.
+- Retry loops are bounded (for ... in range); no unreachable code.
 
 ## API facts (verified 27 Nov 2026)
 - Base URL: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service
