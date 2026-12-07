@@ -3,6 +3,7 @@ name = "jobsuche-client"
 version = "0.1.0"
 description = "Typed async Python client for the Bundesagentur für Arbeit Jobsuche API"
 readme = "README.md"
+license = "MIT"
 authors = [
     { name = "Shahwar Zia", email = "66971502+ShahwarZia@users.noreply.github.com" }
 ]
