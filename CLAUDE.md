@@ -4,7 +4,7 @@ Typed async Python client and FastAPI wrapper for the unofficial
 Bundesagentur für Arbeit Jobsuche API.
 
 ## Commands
-- Install: `uv sync`
+- Install: `uv sync --all-extras`
 - Lint: `uv run ruff check`
 - Format: `uv run ruff format`
 - Type check: `uv run mypy src tests`
