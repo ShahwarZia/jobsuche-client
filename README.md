@@ -9,7 +9,7 @@ Typed async Python client and FastAPI wrapper for the unofficial Bundesagentur f
 
 ## Why
 
-The Bundesagentur für Arbeit (BA) runs Germany's largest job database. Its Jobsuche API is
+The Bundesagentur für Arbeit (BA) runs one of Germany's largest job boards. Its Jobsuche API is
 public but unofficial and has quirks (see [Known API quirks](#known-api-quirks)). This package
 is a typed, tested async client plus a small HTTP API, verified weekly against the live API.
 
